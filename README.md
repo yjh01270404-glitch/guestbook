@@ -1,70 +1,54 @@
-# Getting Started with Create React App
+# React & Firebase 최종 과제 — 한 줄 방명록
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Firestore 실시간 방명록 (등록 · 목록 · 삭제 · 수정)
 
-## Available Scripts
+## 구현 완료
 
-In the project directory, you can run:
+- [x] Firestore `guestbook` 컬렉션 연동
+- [x] `addDoc` — 글 저장
+- [x] `onSnapshot` — 실시간 목록
+- [x] UI 스타일링
+- [x] (선택) `deleteDoc` 삭제
+- [x] (선택) `updateDoc` 수정
 
-### `npm start`
+## Firebase 설정 (필수)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. [Firebase Console](https://console.firebase.google.com/) → 프로젝트 생성
+2. **Firestore** → 데이터베이스 만들기 → **테스트 모드**
+3. 웹 앱 등록 → `firebaseConfig` 복사
+4. 프로젝트 루트에 `.env` 생성:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+cp .env.example .env
+# .env 에 Firebase 콘솔 값 입력
+```
 
-### `npm test`
+5. Firestore **규칙** (테스트용, 개발 중):
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+```
 
-### `npm run build`
+> 제출·데모 후에는 인증 기반 규칙으로 변경하세요.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 실행
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm install
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+http://localhost:3000
 
-### `npm run eject`
+## 제출 저장소
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+https://github.com/yjh01270404-glitch/guestbook
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+실행 화면 캡처는 로컬에서 `.env` 설정 후 `npm start`로 확인하세요.
